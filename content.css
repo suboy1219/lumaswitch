@@ -1,0 +1,34 @@
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="false"][data-lumaswitch-target="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="false"][data-lumaswitch-target="light"] {
+  color-scheme: light;
+}
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-natural="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-natural="light"] {
+  color-scheme: light;
+}
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"] {
+  background-color: #f4f5f7 !important;
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-target="light"] {
+  background-color: #12141a !important;
+}
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] img,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] video,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] canvas,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] iframe,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] embed,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] object,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] svg image {
+  filter: invert(1) hue-rotate(180deg) !important;
+}

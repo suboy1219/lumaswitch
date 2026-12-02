@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "LumaSwitch — 网页明暗切换",
+  "short_name": "LumaSwitch",
+  "version": "1.0.0",
+  "description": "一键将网页切换为暗色或亮色外观，可跟随系统，并为每个网站保存独立设置。",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "LumaSwitch — 网页明暗切换",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "shared.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-site-theme": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "切换当前网站的明暗外观"
+    }
+  }
+}
