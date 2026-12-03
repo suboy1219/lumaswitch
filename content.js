@@ -17,6 +17,9 @@
   const REGION_PURITY_THRESHOLD = 0.62;
   const REGION_SCAN_DELAYS = [0, 250, 800, 1800, 3500, 6500];
   const REGION_OBSERVE_DURATION = 12000;
+  const FRAME_ACTIVE_ATTRIBUTE = 'data-lumaswitch-frame-active';
+  const FRAME_ANNOUNCE_MESSAGE = 'LS_FRAME_ANNOUNCE';
+  const FRAME_PROBE_MESSAGE = 'LS_FRAME_PROBE';
 
   let settings = null;
   let initError = null;
@@ -31,6 +34,34 @@
   let regionObserverStopTimer = null;
   let regionDelayTimers = [];
   let lastRegionScanAt = 0;
+
+  function announceFrame() {
+    if (IS_TOP_FRAME) {
+      return;
+    }
+    try {
+      window.parent.postMessage({ type: FRAME_ANNOUNCE_MESSAGE }, '*');
+    } catch {
+      return;
+    }
+  }
+
+  function markChildFrame(sourceWindow) {
+    if (!sourceWindow) {
+      return false;
+    }
+
+    for (const iframe of document.querySelectorAll('iframe')) {
+      if (iframe.contentWindow === sourceWindow) {
+        if (!iframe.hasAttribute(FRAME_ACTIVE_ATTRIBUTE)) {
+          iframe.setAttribute(FRAME_ACTIVE_ATTRIBUTE, 'true');
+        }
+        return true;
+      }
+    }
+
+    return false;
+  }
 
   function getColorContext() {
     if (colorContext) {
@@ -610,6 +641,8 @@
     if (shouldInvert && settings.smartRegions) {
       startRegionEngine();
     }
+
+    announceFrame();
   }
 
   function buildState() {
@@ -763,6 +796,57 @@
       scheduleRegionScan(150);
     }
   });
+
+  window.addEventListener('message', (event) => {
+    const data = event.data;
+    if (!data || typeof data.type !== 'string') {
+      return;
+    }
+
+    if (!IS_TOP_FRAME &&
+        event.source === window.parent &&
+        data.type === FRAME_PROBE_MESSAGE) {
+      announceFrame();
+      return;
+    }
+
+    if (event.source === window || data.type !== FRAME_ANNOUNCE_MESSAGE) {
+      return;
+    }
+
+    markChildFrame(event.source);
+  });
+
+  document.addEventListener('load', (event) => {
+    const iframe = event.target;
+    if (!(iframe instanceof HTMLIFrameElement)) {
+      return;
+    }
+
+    iframe.removeAttribute(FRAME_ACTIVE_ATTRIBUTE);
+    window.setTimeout(() => {
+      try {
+        iframe.contentWindow?.postMessage({ type: FRAME_PROBE_MESSAGE }, '*');
+      } catch {
+        return;
+      }
+    }, 80);
+  }, true);
+
+  if (!IS_TOP_FRAME) {
+    announceFrame();
+    window.setTimeout(announceFrame, 250);
+    window.setTimeout(announceFrame, 1000);
+
+    window.addEventListener('load', () => {
+      announceFrame();
+      window.setTimeout(announceFrame, 120);
+    }, { once: true, passive: true });
+
+    window.addEventListener('pageshow', () => {
+      window.setTimeout(announceFrame, 120);
+    }, { passive: true });
+  }
 
   initialize().catch((error) => {
     initError = error instanceof Error ? error.message : String(error);
