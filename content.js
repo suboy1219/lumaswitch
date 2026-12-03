@@ -14,6 +14,10 @@
   const REGION_MIN_AREA_RATIO = 0.03;
   const REGION_MAX_AREA_RATIO = 0.7;
   const REGION_MIN_SIDE = 48;
+  const REGION_TOPLEFT_MIN_AREA = 6000;
+  const REGION_TOPLEFT_MAX_WIDTH_RATIO = 0.6;
+  const REGION_TOPLEFT_MAX_HEIGHT_RATIO = 0.2;
+  const REGION_TOPLEFT_MIN_ASPECT_RATIO = 1.5;
   const REGION_PURITY_THRESHOLD = 0.62;
   const REGION_SCAN_DELAYS = [0, 250, 800, 1800, 3500, 6500];
   const REGION_OBSERVE_DURATION = 12000;
@@ -362,6 +366,21 @@
     };
   }
 
+  function isTopLeftBanner(visible, width, height) {
+    return visible.left <= 1 &&
+      visible.top <= 1 &&
+      visible.width >= visible.height * REGION_TOPLEFT_MIN_ASPECT_RATIO &&
+      visible.width <= width * REGION_TOPLEFT_MAX_WIDTH_RATIO &&
+      visible.height <= height * REGION_TOPLEFT_MAX_HEIGHT_RATIO;
+  }
+
+  function regionMinimumArea(visible, width, height) {
+    const defaultMinimum = width * height * REGION_MIN_AREA_RATIO;
+    return isTopLeftBanner(visible, width, height)
+      ? Math.min(defaultMinimum, REGION_TOPLEFT_MIN_AREA)
+      : defaultMinimum;
+  }
+
   function findRegionCandidates(targetPolarity) {
     const { samples, width, height } = samplePageSurfaces();
     const viewportArea = width * height;
@@ -390,10 +409,13 @@
 
       const rect = element.getBoundingClientRect();
       const visible = visibleRect(rect, width, height);
+      const minimumArea = visible
+        ? regionMinimumArea(visible, width, height)
+        : 0;
       if (!visible ||
           visible.width < REGION_MIN_SIDE ||
           visible.height < REGION_MIN_SIDE ||
-          visible.area < viewportArea * REGION_MIN_AREA_RATIO ||
+          visible.area < minimumArea ||
           visible.area > viewportArea * REGION_MAX_AREA_RATIO) {
         continue;
       }
