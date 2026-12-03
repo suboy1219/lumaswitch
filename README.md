@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Manifest V3 · Chrome 111+ · No telemetry · Current version 1.0.3
+  Manifest V3 · Chrome 111+ · No telemetry · Current version 1.0.4
 </p>
 
 <p align="center">
@@ -52,8 +52,8 @@ LumaSwitch 是一个轻量的 Chrome Manifest V3 扩展，用来把普通网页�
 - **自动 / 亮色 / 暗色 / 原色** 四种模式。
 - **智能反转**：检测网页原生明暗，只在必要时应用 `invert(1) hue-rotate(180deg)`，避免把原生深色网站反向变亮。
 - **智能区域补偿**：识别原生深色侧边栏、页头和大色块，单独抵消反色，避免深色区域被翻成亮色。
-- **iframe 协调**：子框架可运行时通过消息握手避免双重反色；无法注入的 iframe 直接跟随整页反色，避免黑底黑字。
-- **媒体保色**：图片、视频和 Canvas 保持原色；可注入的 iframe 内部也会保留媒体颜色。
+- **iframe 统一处理**：整页只反色一次，内嵌表单和支付框不会因多层反色出现黑底黑字；内嵌内容随整页一起切换。
+- **媒体保色**：图片、视频和 Canvas 保持原色。
 - **网站独立设置**：为单个网站保存例外，不影响其他网站。
 - **系统主题联动和快捷键**：自动模式跟随系统；`Alt + Shift + D` 快速切换当前网站。
 - **Chrome 同步**：设置保存在 `chrome.storage.sync`，登录 Chrome 同步时可在设备间同步。
@@ -88,14 +88,14 @@ LumaSwitch **不收集、不上传、不出售**任何个人数据，也没有�
 
 - 扩展不读取输入框内容、密码或支付信息，也不保存网页截图。
 - 网站独立设置会保存该网站的 `origin`；用户可随时在设置页清除。
-- 主题、区域补偿和 iframe 协调全部在浏览器本地执行，不请求远程服务。
+- 主题和区域补偿全部在浏览器本地执行，不请求远程服务。
 - 本仓库中的效果图来自虚构演示页，不含真实账号、网址、支付或浏览数据。
 
 完整说明见 [PRIVACY.md](PRIVACY.md)。
 
 ### 工作原理
 
-内容脚本采样视口背景和文字颜色，判断网页原生明暗，再决定是否应用反转滤镜。对于混合明暗页面，区域补偿会识别大面积原生深色区域并再次反转，让侧边栏、页头等区域保持原样。iframe 通过 `postMessage` 握手确认子框架是否运行了扩展，只有确认过的子框架才追加父页面补偿滤镜。
+内容脚本采样视口背景和文字颜色，判断网页原生明暗，再决定是否应用反转滤镜。对于混合明暗页面，区域补偿会识别大面积原生深色区域并再次反转，让侧边栏、页头等区域保持原样。内嵌 iframe 由整页滤镜统一处理，不再单独反色，避免嵌套框架重复反色造成黑底黑字。
 
 ### 已知限制
 
@@ -103,7 +103,7 @@ LumaSwitch **不收集、不上传、不出售**任何个人数据，也没有�
 - 极少数依赖 WebGL、复杂合成层或固定定位布局的网页，在滤镜模式下可能出现轻微视觉差异；可切换为 **原色**。
 - 智能反转基于视口颜色采样，背景图很多或颜色极不均匀的页面可能需要手动选择外观。
 - 区域补偿只处理视口中较大的纯色或半透明色块；纯图片背景、Canvas 绘制区域和打开中的弹层不会自动补偿。
-- 跨域、沙箱或受保护的 iframe 无法运行扩展时只能跟随整页反色，内部媒体不一定保留原色。
+- 内嵌 iframe 统一跟随整页反色；原生深色 iframe 可能被一并调亮，内部媒体也不一定保留原色。
 - 网站设置按 `origin` 保存；所有 `file://` 本地页面共用一个设置。
 
 ### 打包与发布
@@ -128,7 +128,7 @@ lumaswitch/
 ├─ manifest.json       扩展清单
 ├─ background.js       快捷键与动态注入
 ├─ shared.js           设置存储和公共工具
-├─ content.js          明暗检测、区域补偿和 iframe 协调
+├─ content.js          明暗检测与区域补偿
 ├─ content.css         页面主题样式
 ├─ popup.html/css/js   工具栏弹窗
 ├─ options.html/css/js 设置页
@@ -158,8 +158,8 @@ LumaSwitch is a lightweight Chrome Manifest V3 extension that switches ordinary 
 - **Auto / Light / Dark / Off** modes.
 - **Smart inversion**: detects the page's native polarity and only applies `invert(1) hue-rotate(180deg)` when needed.
 - **Smart region compensation**: preserves large native dark surfaces such as sidebars and headers when the rest of the page is inverted.
-- **Iframe coordination**: child frames that run the extension announce themselves via `postMessage`; only those frames receive the parent compensation filter. Non-injectable frames follow the page inversion instead of becoming dark-on-dark.
-- **Media preservation**: images, video, and Canvas retain their original colors; injectable iframes preserve media internally too.
+- **Unified iframe handling**: the page is inverted once, so embedded forms and payment frames no longer become dark-on-dark through stacked inversions.
+- **Media preservation**: images, video, and Canvas retain their original colors.
 - **Per-site overrides**, system theme following, `Alt + Shift + D` switching, and Chrome Sync storage.
 
 ### Install
@@ -192,7 +192,7 @@ See [PRIVACY.md](PRIVACY.md) for the full policy.
 
 ### How it works
 
-The content script samples viewport backgrounds and text colors to estimate the native theme. Smart region compensation samples large surfaces and counter-inverts native dark regions so they stay dark. Iframes use a `postMessage` handshake so the parent only adds its compensation filter to frames that actually run the extension.
+The content script samples viewport backgrounds and text colors to estimate the native theme. Smart region compensation samples large surfaces and counter-inverts native dark regions so they stay dark. Embedded iframes follow the same single page-level inversion, avoiding stacked filters that could produce dark text on a dark background.
 
 ### Limitations
 
@@ -200,7 +200,7 @@ The content script samples viewport backgrounds and text colors to estimate the 
 - Pages with WebGL, complex compositing, or unusual fixed layouts may show minor visual differences in filter mode.
 - Automatic polarity detection is heuristic; image-heavy or highly uneven pages may need a manual mode.
 - Region compensation only handles large solid or semi-transparent surfaces in the viewport.
-- Iframes that cannot run the extension follow the page inversion; their internal media may not retain its original colors.
+- Embedded iframes follow the page inversion; natively dark iframes may be lightened, and their internal media may not retain its original colors.
 - Site settings are stored by `origin`; all `file://` pages share one setting.
 
 The in-extension UI is currently in Simplified Chinese.

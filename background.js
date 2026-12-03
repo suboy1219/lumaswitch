@@ -42,26 +42,14 @@ async function initializeSettings() {
 async function injectThemeFiles(tabId) {
   const files = ['shared.js', 'content.js'];
   const cssFiles = ['content.css'];
-  try {
-    await chrome.scripting.insertCSS({
-      target: { tabId, allFrames: true },
-      files: cssFiles
-    });
-    await chrome.scripting.executeScript({
-      target: { tabId, allFrames: true },
-      files
-    });
-    return;
-  } catch {
-    await chrome.scripting.insertCSS({
-      target: { tabId },
-      files: cssFiles
-    });
-    await chrome.scripting.executeScript({
-      target: { tabId },
-      files
-    });
-  }
+  await chrome.scripting.insertCSS({
+    target: { tabId },
+    files: cssFiles
+  });
+  await chrome.scripting.executeScript({
+    target: { tabId },
+    files
+  });
 }
 
 async function toggleActiveTab() {
