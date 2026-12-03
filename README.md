@@ -1,107 +1,226 @@
 <p align="center">
-  <img src="icons/icon-preview.png" width="104" alt="LumaSwitch 图标">
+  <img src="icons/icon-preview.png" width="88" alt="LumaSwitch icon">
 </p>
 
-# LumaSwitch — 网页明暗切换
+<h1 align="center">LumaSwitch</h1>
 
-一个无需第三方构建依赖的 Chrome Manifest V3 扩展。可为任意普通网页切换亮色或暗色外观，并自动跟随系统主题。
+<p align="center">
+  <strong>Light and dark themes for the web, without the glare.</strong><br>
+  一键切换网页明暗外观，并保留那些本来就该是深色的区域。
+</p>
 
-## 功能
+<p align="center">
+  Manifest V3 · Chrome 111+ · No telemetry · Current version 1.0.3
+</p>
 
-- **自动 / 亮色 / 暗色 / 原色** 四种外观模式。
-- **智能反转**：先判断网页原本的明暗极性，只在必要时反转颜色，避免把原生深色网页反向变亮。
-- **智能区域补偿**：识别网页中原生的深色侧边栏、页头等大块区域，单独抵消整页反色，避免它们被翻成亮色。
-- **保留媒体原色**：图片、视频和 Canvas 会重新校正，阅读时不被反色干扰；可注入的 iframe 内部也会保留媒体颜色。
-- **网站独立设置**：可只在某个网站上覆盖全局外观，其他网站不受影响。
-- **系统主题联动**：自动模式会跟随系统亮暗设置实时变化。
-- **键盘切换**：按 `Alt + Shift + D` 快速切换当前网站的明暗。
-- **同步保存**：设置保存在 `chrome.storage.sync`；如果登录了 Chrome 同步，会在设备间同步。
-- 弹窗和设置页本身也会跟随系统显示亮色或暗色界面。
+<p align="center">
+  <a href="#zh">简体中文</a> · <a href="#en">English</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="PRIVACY.md">Privacy</a>
+</p>
 
-## 安装
+## Preview / 效果预览
 
-1. 在 Chrome 地址栏打开 `chrome://extensions/`。
+<table width="100%">
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/demo-light.png" alt="LumaSwitch light mode preview" width="480"></td>
+    <td width="50%" align="center"><img src="docs/images/demo-dark.png" alt="LumaSwitch dark mode preview" width="480"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Light mode / 亮色</sub></td>
+    <td align="center"><sub>Dark mode / 暗色 · native dark sidebar preserved</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/images/options.png" alt="LumaSwitch settings page" width="680">
+</p>
+<p align="center"><sub>Settings / 设置页 · smart region compensation, media preservation, per-site overrides</sub></p>
+
+> **Privacy note / 隐私说明**<br>
+> The dashboard screenshots use a fictional local demo page; the settings screenshot contains no account data. No real account, URL, payment, or browsing data is included.<br>
+> 页面效果图来自本地虚构演示页；设置截图不包含账号数据。所有图片均不含真实账号、网址、支付或浏览数据。
+
+<a id="zh"></a>
+
+## 简体中文
+
+### 简介
+
+LumaSwitch 是一个轻量的 Chrome Manifest V3 扩展，用来把普通网页切换为暗色或亮色外观。它不注入第三方脚本，不加载远程代码，也不收集浏览数据。
+
+### 功能
+
+- **自动 / 亮色 / 暗色 / 原色** 四种模式。
+- **智能反转**：检测网页原生明暗，只在必要时应用 `invert(1) hue-rotate(180deg)`，避免把原生深色网站反向变亮。
+- **智能区域补偿**：识别原生深色侧边栏、页头和大色块，单独抵消反色，避免深色区域被翻成亮色。
+- **iframe 协调**：子框架可运行时通过消息握手避免双重反色；无法注入的 iframe 直接跟随整页反色，避免黑底黑字。
+- **媒体保色**：图片、视频和 Canvas 保持原色；可注入的 iframe 内部也会保留媒体颜色。
+- **网站独立设置**：为单个网站保存例外，不影响其他网站。
+- **系统主题联动和快捷键**：自动模式跟随系统；`Alt + Shift + D` 快速切换当前网站。
+- **Chrome 同步**：设置保存在 `chrome.storage.sync`，登录 Chrome 同步时可在设备间同步。
+
+### 安装
+
+1. 打开 `chrome://extensions/`。
 2. 打开右上角的 **开发者模式**。
-3. 点击 **加载已解压的扩展程序**。
-4. 选择本项目目录：`D:\github\lumaswitch`。
-5. 建议把 LumaSwitch 固定到工具栏。安装后，刷新已经打开的网页即可自动生效。
+3. 点击 **加载已解压的扩展程序**，选择本目录。
+4. 建议将 LumaSwitch 固定到工具栏，然后刷新已经打开的网页。
 
-修改代码后，在 `chrome://extensions/` 中点击扩展卡片上的刷新按钮，再刷新目标网页。
+修改代码后，在 `chrome://extensions/` 点击扩展卡片上的刷新按钮，再刷新目标网页。
 
-## 使用
+### 使用
 
 1. 点击工具栏中的 LumaSwitch 图标。
 2. 选择 **自动**、**亮色**、**暗色** 或 **原色**。
-3. 默认选择会应用到所有网站。打开 **仅此网站** 后，当前模式只保存给当前网站。
-4. 在弹窗底部进入设置页，可以管理所有网站例外、媒体保色选项和快捷键提示。
+3. 打开 **仅此网站** 后，当前模式只保存给当前网站。
+4. 在设置页管理网站例外、媒体保色和智能区域补偿。
 
-快捷键可在 `chrome://extensions/shortcuts` 中修改。如果默认快捷键被其他扩展占用，Chrome 会显示冲突提示。
+快捷键可在 `chrome://extensions/shortcuts` 中修改。
 
-## 实现说明
+### 隐私与权限
 
-主题转换使用经过色相校正的反转滤镜：
+LumaSwitch **不收集、不上传、不出售**任何个人数据，也没有分析、广告或遥测代码。
 
-```text
-invert(1) hue-rotate(180deg)
-```
+| 权限 | 用途 | 数据处理 |
+| --- | --- | --- |
+| `storage` | 保存外观、网站例外和显示选项 | 只保存设置；可能通过 Chrome 自身同步 |
+| `activeTab` / `scripting` | 为已打开页面补充注入主题 | 在本地修改页面外观 |
+| `<all_urls>` | 在普通网页中应用主题 | 颜色检测和主题处理只在本地完成 |
 
-内容脚本会采样当前视口的背景色、文字色和页面区域，推断网页原生明暗极性。只有网页原生主题与目标模式不同时才会反转，并给图片、视频等媒体元素添加反向滤镜以保留原始色彩。
+- 扩展不读取输入框内容、密码或支付信息，也不保存网页截图。
+- 网站独立设置会保存该网站的 `origin`；用户可随时在设置页清除。
+- 主题、区域补偿和 iframe 协调全部在浏览器本地执行，不请求远程服务。
+- 本仓库中的效果图来自虚构演示页，不含真实账号、网址、支付或浏览数据。
 
-对于「浅色主区域 + 深色侧边栏」这类混合设计，整页反色会让原本的深色区域变亮。区域补偿会采样视口中的大面积色块，对与目标外观一致但会被反色破坏的侧边栏、页头等区域再叠加一次反向滤镜，使它们保持原来的深色外观。该功能可以在弹窗或设置页中的「智能区域补偿」开关处关闭。主题样式通过扩展样式表注入，不依赖页面 CSP。
+完整说明见 [PRIVACY.md](PRIVACY.md)。
 
-页面中的 iframe 会通过消息握手确认子框架是否已运行扩展：已运行的子框架由父页面追加补偿滤镜，避免双重反色；无法注入的 iframe 则直接跟随整页反色，避免出现黑底黑字。
+### 工作原理
 
-## 打包与发布
+内容脚本采样视口背景和文字颜色，判断网页原生明暗，再决定是否应用反转滤镜。对于混合明暗页面，区域补偿会识别大面积原生深色区域并再次反转，让侧边栏、页头等区域保持原样。iframe 通过 `postMessage` 握手确认子框架是否运行了扩展，只有确认过的子框架才追加父页面补偿滤镜。
 
-Chrome 扩展不需要编译。运行发布打包脚本，会生成可直接上传到 Chrome 应用商店的 ZIP：
+### 已知限制
+
+- `chrome://` 内部页面、Chrome 应用商店、内置 PDF 查看器等受保护页面无法修改。
+- 极少数依赖 WebGL、复杂合成层或固定定位布局的网页，在滤镜模式下可能出现轻微视觉差异；可切换为 **原色**。
+- 智能反转基于视口颜色采样，背景图很多或颜色极不均匀的页面可能需要手动选择外观。
+- 区域补偿只处理视口中较大的纯色或半透明色块；纯图片背景、Canvas 绘制区域和打开中的弹层不会自动补偿。
+- 跨域、沙箱或受保护的 iframe 无法运行扩展时只能跟随整页反色，内部媒体不一定保留原色。
+- 网站设置按 `origin` 保存；所有 `file://` 本地页面共用一个设置。
+
+### 打包与发布
+
+Chrome 扩展不需要编译。运行发布打包脚本即可生成可上传到 Chrome 应用商店的 ZIP：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/package.ps1
 ```
 
-输出文件：
+输出：
 
 - `dist/lumaswitch-<版本>.zip`
 - `dist/lumaswitch-<版本>.zip.sha256`
 
-Chrome 应用商店需要在 [开发者后台](https://chrome.google.com/webstore/devconsole) 中手动上传 ZIP，并完成商店资料、隐私政策和审核流程；上传需要扩展所有者的开发者账号。GitHub Release 可直接使用同一个 ZIP 作为附件。
+Chrome 应用商店需要在 [开发者后台](https://chrome.google.com/webstore/devconsole) 手动上传 ZIP 并提交审核；上传需要扩展所有者的开发者账号。
 
-## 项目结构
+### 项目结构
 
 ```text
 lumaswitch/
 ├─ manifest.json       扩展清单
 ├─ background.js       快捷键与动态注入
 ├─ shared.js           设置存储和公共工具
-├─ content.js          页面明暗检测与主题控制
+├─ content.js          明暗检测、区域补偿和 iframe 协调
 ├─ content.css         页面主题样式
 ├─ popup.html/css/js   工具栏弹窗
 ├─ options.html/css/js 设置页
-├─ icons/              扩展图标
+├─ icons/              扩展图标与图标源文件
+├─ docs/images/        README 效果图
 ├─ scripts/package.ps1 发布打包脚本
 ├─ CHANGELOG.md        版本记录
 ├─ PRIVACY.md          隐私政策
-└─ README.md
+└─ README.md           中文 / English 说明
 ```
 
-## 权限
-
-- `storage`：保存全局和网站级外观设置。
-- `activeTab` / `scripting`：为安装扩展前已经打开的页面补充注入主题脚本。
-- `<all_urls>`：在普通网页中运行内容脚本并应用主题。
-
-扩展不会请求远程代码，不会向任何外部服务器发送网页内容或浏览数据。完整说明见 [PRIVACY.md](PRIVACY.md)。
-
-## 已知限制
-
-- `chrome://` 内部页面、Chrome 应用商店、内置 PDF 查看器等受保护页面不允许扩展修改。
-- 极少数依赖 WebGL、复杂合成层或固定定位布局的网页，在滤镜模式下可能出现轻微视觉差异；切换为 **原色** 即可完全停用主题处理。
-- 「智能反转」基于页面首屏的颜色采样判断。颜色极不均匀或完全由背景图构成的页面可能需要手动选择外观。
-- 「智能区域补偿」只处理视口中面积较大的纯色或半透明色块；纯图片背景、Canvas 绘制区域和打开中的弹层不会被自动补偿。
-- 跨域、沙箱或受保护的 iframe 在无法运行扩展时只能跟随整页反色，其内部媒体不一定能保留原色。
-- 网站设置按 `origin` 保存；所有 `file://` 本地页面共用一个设置。
-
-## 环境
+### 环境
 
 - Chrome 111 或更高版本（Manifest V3）。
 - 运行扩展无需 Node.js 或 npm；发布包由 PowerShell 脚本生成。
+
+<a id="en"></a>
+
+## English
+
+### Overview
+
+LumaSwitch is a lightweight Chrome Manifest V3 extension that switches ordinary web pages between light and dark themes. It uses no third-party runtime code, performs page processing locally, and does not collect browsing data.
+
+### Features
+
+- **Auto / Light / Dark / Off** modes.
+- **Smart inversion**: detects the page's native polarity and only applies `invert(1) hue-rotate(180deg)` when needed.
+- **Smart region compensation**: preserves large native dark surfaces such as sidebars and headers when the rest of the page is inverted.
+- **Iframe coordination**: child frames that run the extension announce themselves via `postMessage`; only those frames receive the parent compensation filter. Non-injectable frames follow the page inversion instead of becoming dark-on-dark.
+- **Media preservation**: images, video, and Canvas retain their original colors; injectable iframes preserve media internally too.
+- **Per-site overrides**, system theme following, `Alt + Shift + D` switching, and Chrome Sync storage.
+
+### Install
+
+1. Open `chrome://extensions/`.
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select this repository.
+4. Pin LumaSwitch to the toolbar and refresh any open tabs.
+
+### Usage
+
+Click the toolbar icon and choose **Auto**, **Light**, **Dark**, or **Off**. Enable **Only this site** to keep an override for the current website. The options page manages site exceptions, media preservation, and smart region compensation.
+
+### Privacy & permissions
+
+LumaSwitch **does not collect, upload, sell, or share personal data**. It contains no analytics, ads, or telemetry.
+
+| Permission | Purpose | Data handling |
+| --- | --- | --- |
+| `storage` | Save appearance, exceptions, and display options | Settings only; may sync through Chrome Sync |
+| `activeTab` / `scripting` | Add the theme to already-open tabs | Local page styling only |
+| `<all_urls>` | Apply themes to ordinary web pages | Color detection and theming stay local |
+
+- The extension does not read form values, passwords, or payment information, and does not capture screenshots.
+- Per-site overrides store the site `origin`; they can be cleared from Settings at any time.
+- Theme processing runs entirely in the browser; no remote service is contacted.
+- README screenshots are generated from a fictional demo and contain no real account, URL, payment, or browsing data.
+
+See [PRIVACY.md](PRIVACY.md) for the full policy.
+
+### How it works
+
+The content script samples viewport backgrounds and text colors to estimate the native theme. Smart region compensation samples large surfaces and counter-inverts native dark regions so they stay dark. Iframes use a `postMessage` handshake so the parent only adds its compensation filter to frames that actually run the extension.
+
+### Limitations
+
+- Protected pages such as `chrome://` pages, the Chrome Web Store, and the built-in PDF viewer cannot be modified.
+- Pages with WebGL, complex compositing, or unusual fixed layouts may show minor visual differences in filter mode.
+- Automatic polarity detection is heuristic; image-heavy or highly uneven pages may need a manual mode.
+- Region compensation only handles large solid or semi-transparent surfaces in the viewport.
+- Iframes that cannot run the extension follow the page inversion; their internal media may not retain its original colors.
+- Site settings are stored by `origin`; all `file://` pages share one setting.
+
+The in-extension UI is currently in Simplified Chinese.
+
+### Build a release
+
+Chrome extensions do not need compilation. Run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/package.ps1
+```
+
+This creates `dist/lumaswitch-<version>.zip` and a SHA-256 checksum. Upload the ZIP manually in the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole); a developer account is required.
+
+### Project layout
+
+Runtime files are `manifest.json`, `background.js`, `shared.js`, `content.js`, `content.css`, the popup files, the options files, and `icons/`. Documentation images live in `docs/images/`; `scripts/package.ps1` builds the release ZIP.
+
+### Notes
+
+- Chrome 111+ (Manifest V3).
+- No Node.js or npm is required to run the extension.
+- See [CHANGELOG.md](CHANGELOG.md) for release history.
