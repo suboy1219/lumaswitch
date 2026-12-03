@@ -11,9 +11,10 @@
   const DEFAULT_SETTINGS = Object.freeze({
     globalMode: 'auto',
     siteModes: Object.freeze({}),
-    preserveMedia: true
+    preserveMedia: true,
+    smartRegions: true
   });
-  const SETTINGS_KEYS = Object.freeze(['globalMode', 'siteModes', 'preserveMedia']);
+  const SETTINGS_KEYS = Object.freeze(['globalMode', 'siteModes', 'preserveMedia', 'smartRegions']);
   const RESTRICTED_HOSTS = new Set([
     'chromewebstore.google.com',
     'chrome.google.com'
@@ -46,7 +47,10 @@
       siteModes,
       preserveMedia: typeof source.preserveMedia === 'boolean'
         ? source.preserveMedia
-        : DEFAULT_SETTINGS.preserveMedia
+        : DEFAULT_SETTINGS.preserveMedia,
+      smartRegions: typeof source.smartRegions === 'boolean'
+        ? source.smartRegions
+        : DEFAULT_SETTINGS.smartRegions
     };
   }
 
@@ -121,7 +125,8 @@
     return mutateSettings(() => ({
       globalMode: DEFAULT_SETTINGS.globalMode,
       siteModes: {},
-      preserveMedia: DEFAULT_SETTINGS.preserveMedia
+      preserveMedia: DEFAULT_SETTINGS.preserveMedia,
+      smartRegions: DEFAULT_SETTINGS.smartRegions
     }));
   }
 

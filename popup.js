@@ -54,6 +54,8 @@
     els.siteOnlyNote = document.getElementById('site-only-note');
     els.preserveSwitch = document.getElementById('preserve-switch');
     els.preserveNote = document.getElementById('preserve-note');
+    els.smartRegionsSwitch = document.getElementById('smart-regions-switch');
+    els.smartRegionsNote = document.getElementById('smart-regions-note');
     els.notice = document.getElementById('notice');
     els.noticeText = document.getElementById('notice-text');
     els.openOptions = document.getElementById('open-options');
@@ -66,6 +68,7 @@
     els.openOptions.addEventListener('click', openOptionsPage);
     els.siteOnlySwitch.addEventListener('click', toggleSiteOnly);
     els.preserveSwitch.addEventListener('click', togglePreserveMedia);
+    els.smartRegionsSwitch.addEventListener('click', toggleSmartRegions);
 
     for (const input of els.modeInputs) {
       input.addEventListener('change', () => {
@@ -244,6 +247,7 @@
     renderScope();
     renderSiteOnlyRow();
     renderPreserveRow();
+    renderSmartRegionsRow();
     renderNotice();
   }
 
@@ -343,6 +347,15 @@
       : '媒体元素也会跟随页面反转';
   }
 
+  function renderSmartRegionsRow() {
+    const enabled = ui.settings ? ui.settings.smartRegions : true;
+    els.smartRegionsSwitch.disabled = !ui.settings || Boolean(ui.settingsError) || ui.busy;
+    els.smartRegionsSwitch.setAttribute('aria-checked', String(enabled));
+    els.smartRegionsNote.textContent = enabled
+      ? '保留原有深色侧边栏和页头'
+      : '所有区域统一反转';
+  }
+
   function renderNotice() {
     let message = '';
 
@@ -394,6 +407,17 @@
       () => shared.updateSettings({ preserveMedia: !ui.settings.preserveMedia }),
       '无法保存媒体设置'
     );
+  }
+
+  async function toggleSmartRegions() {
+    if (!ui.settings || ui.busy) {
+      return;
+    }
+    await performSave(
+      () => shared.updateSettings({ smartRegions: !ui.settings.smartRegions }),
+      '无法保存区域补偿设置'
+    );
+    await refreshPageState();
   }
 
   async function performSave(operation, fallbackMessage) {

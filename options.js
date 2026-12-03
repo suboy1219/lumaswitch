@@ -37,6 +37,7 @@
   function cacheElements() {
     els.modeInputs = [...document.querySelectorAll('.mode-input')];
     els.preserveSwitch = document.getElementById('preserve-switch');
+    els.smartRegionsSwitch = document.getElementById('smart-regions-switch');
     els.shortcutValue = document.getElementById('shortcut-value');
     els.siteCount = document.getElementById('site-count');
     els.clearSites = document.getElementById('clear-sites');
@@ -63,6 +64,7 @@
     }
 
     els.preserveSwitch.addEventListener('click', togglePreserveMedia);
+    els.smartRegionsSwitch.addEventListener('click', toggleSmartRegions);
     els.clearSites.addEventListener('click', clearAllSiteModes);
     els.resetSettings.addEventListener('click', resetAllSettings);
 
@@ -101,6 +103,7 @@
     renderError();
     renderModes();
     renderPreserveOption();
+    renderSmartRegionsOption();
     renderSiteList();
   }
 
@@ -126,6 +129,12 @@
     const preserve = state.settings ? state.settings.preserveMedia : true;
     els.preserveSwitch.setAttribute('aria-checked', String(preserve));
     els.preserveSwitch.disabled = !state.settings || Boolean(state.settingsError) || state.busy;
+  }
+
+  function renderSmartRegionsOption() {
+    const enabled = state.settings ? state.settings.smartRegions : true;
+    els.smartRegionsSwitch.setAttribute('aria-checked', String(enabled));
+    els.smartRegionsSwitch.disabled = !state.settings || Boolean(state.settingsError) || state.busy;
   }
 
   function renderSiteList() {
@@ -230,6 +239,16 @@
     );
   }
 
+  async function toggleSmartRegions() {
+    if (!state.settings) {
+      return;
+    }
+    await persist(
+      () => shared.updateSettings({ smartRegions: !state.settings.smartRegions }),
+      '无法保存区域补偿设置'
+    );
+  }
+
   async function updateSiteMode(origin, mode) {
     if (!origin || !shared.isMode(mode)) {
       return;
@@ -274,7 +293,7 @@
   async function resetAllSettings() {
     const confirmed = await askConfirmation({
       title: '恢复默认设置？',
-      message: '默认外观将恢复为自动，所有网站例外会被清除，并重新开启媒体原色。此操作无法撤销。',
+      message: '默认外观将恢复为自动，所有网站例外会被清除，并重新开启媒体原色和智能区域补偿。此操作无法撤销。',
       actionLabel: '恢复默认'
     });
     if (!confirmed) {

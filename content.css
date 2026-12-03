@@ -23,6 +23,10 @@
   background-color: #12141a !important;
 }
 
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"] [data-lumaswitch-region="true"] {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
 :root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] img,
 :root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] video,
 :root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] canvas,
@@ -31,4 +35,14 @@
 :root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] object,
 :root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] svg image {
   filter: invert(1) hue-rotate(180deg) !important;
+}
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-region="true"] img,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-region="true"] video,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-region="true"] canvas,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-region="true"] iframe,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-region="true"] embed,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-region="true"] object,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-region="true"] svg image {
+  filter: none !important;
 }

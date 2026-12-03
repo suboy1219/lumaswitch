@@ -30,6 +30,9 @@ async function initializeSettings() {
   if (typeof raw.preserveMedia !== 'boolean') {
     patch.preserveMedia = shared.DEFAULT_SETTINGS.preserveMedia;
   }
+  if (typeof raw.smartRegions !== 'boolean') {
+    patch.smartRegions = shared.DEFAULT_SETTINGS.smartRegions;
+  }
 
   if (Object.keys(patch).length > 0) {
     await chrome.storage.sync.set(patch);
