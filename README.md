@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Manifest V3 · Chrome 111+ · No telemetry · Current version 1.0.5
+  Manifest V3 · Chrome 111+ · No telemetry · Current version 1.0.6
 </p>
 
 <p align="center">
@@ -53,7 +53,7 @@ LumaSwitch 是一个轻量的 Chrome Manifest V3 扩展，用来把普通网页�
 - **智能反转**：检测网页原生明暗，只在必要时应用 `invert(1) hue-rotate(180deg)`，避免把原生深色网站反向变亮。
 - **智能区域补偿**：识别原生深色侧边栏、页头、左上品牌区和大色块，单独抵消反色，避免深色区域被翻成亮色。
 - **iframe 统一处理**：整页只反色一次，内嵌表单和支付框不会因多层反色出现黑底黑字；内嵌内容随整页一起切换。
-- **媒体保色**：图片、视频和 Canvas 保持原色。
+- **媒体保色**：图片、视频、Canvas、元素背景图和装饰性伪元素背景保持原色。
 - **网站独立设置**：为单个网站保存例外，不影响其他网站。
 - **系统主题联动和快捷键**：自动模式跟随系统；`Alt + Shift + D` 快速切换当前网站。
 - **Chrome 同步**：设置保存在 `chrome.storage.sync`，登录 Chrome 同步时可在设备间同步。
@@ -95,14 +95,14 @@ LumaSwitch **不收集、不上传、不出售**任何个人数据，也没有�
 
 ### 工作原理
 
-内容脚本采样视口背景和文字颜色，判断网页原生明暗，再决定是否应用反转滤镜。对于混合明暗页面，区域补偿会识别侧边栏、页头、左上品牌区等原生深色区域并再次反转，让这些区域保持原样。内嵌 iframe 由整页滤镜统一处理，不再单独反色，避免嵌套框架重复反色造成黑底黑字。
+内容脚本采样视口背景和文字颜色，判断网页原生明暗，再决定是否应用反转滤镜。对于混合明暗页面，区域补偿会识别侧边栏、页头、左上品牌区等原生深色区域并再次反转，让这些区域保持原样。媒体保色会单独抵消图片、视频、Canvas、元素背景图和装饰性伪元素背景的反色，保留原始色彩。内嵌 iframe 由整页滤镜统一处理，不再单独反色，避免嵌套框架重复反色造成黑底黑字。
 
 ### 已知限制
 
 - `chrome://` 内部页面、Chrome 应用商店、内置 PDF 查看器等受保护页面无法修改。
 - 极少数依赖 WebGL、复杂合成层或固定定位布局的网页，在滤镜模式下可能出现轻微视觉差异；可切换为 **原色**。
 - 智能反转基于视口颜色采样，背景图很多或颜色极不均匀的页面可能需要手动选择外观。
-- 区域补偿只处理视口中较大的纯色或半透明色块，以及贴近左上角的紧凑品牌区；纯图片背景、Canvas 绘制区域和打开中的弹层不会自动补偿。
+- 区域补偿只处理视口中较大的纯色或半透明色块，以及贴近左上角的紧凑品牌区；纯图片背景、Canvas 绘制区域和打开中的弹层不会自动补偿。图片背景的颜色由「保留媒体原色」单独处理。
 - 内嵌 iframe 统一跟随整页反色；原生深色 iframe 可能被一并调亮，内部媒体也不一定保留原色。
 - 网站设置按 `origin` 保存；所有 `file://` 本地页面共用一个设置。
 
@@ -159,7 +159,7 @@ LumaSwitch is a lightweight Chrome Manifest V3 extension that switches ordinary 
 - **Smart inversion**: detects the page's native polarity and only applies `invert(1) hue-rotate(180deg)` when needed.
 - **Smart region compensation**: preserves native dark surfaces such as sidebars, headers, and compact top-left brand areas when the rest of the page is inverted.
 - **Unified iframe handling**: the page is inverted once, so embedded forms and payment frames no longer become dark-on-dark through stacked inversions.
-- **Media preservation**: images, video, and Canvas retain their original colors.
+- **Media preservation**: images, video, Canvas, element background images, and decorative pseudo-element backgrounds retain their original colors.
 - **Per-site overrides**, system theme following, `Alt + Shift + D` switching, and Chrome Sync storage.
 
 ### Install
@@ -192,14 +192,14 @@ See [PRIVACY.md](PRIVACY.md) for the full policy.
 
 ### How it works
 
-The content script samples viewport backgrounds and text colors to estimate the native theme. Smart region compensation samples prominent surfaces and counter-inverts native dark regions, including compact top-left brand areas, so they stay dark. Embedded iframes follow the same single page-level inversion, avoiding stacked filters that could produce dark text on a dark background.
+The content script samples viewport backgrounds and text colors to estimate the native theme. Smart region compensation samples prominent surfaces and counter-inverts native dark regions, including compact top-left brand areas, so they stay dark. Media preservation counter-inverts images, video, Canvas, element background images, and decorative pseudo-element backgrounds so they keep their original colors. Embedded iframes follow the same single page-level inversion, avoiding stacked filters that could produce dark text on a dark background.
 
 ### Limitations
 
 - Protected pages such as `chrome://` pages, the Chrome Web Store, and the built-in PDF viewer cannot be modified.
 - Pages with WebGL, complex compositing, or unusual fixed layouts may show minor visual differences in filter mode.
 - Automatic polarity detection is heuristic; image-heavy or highly uneven pages may need a manual mode.
-- Region compensation only handles large solid or semi-transparent surfaces in the viewport and compact brand areas anchored to the top-left corner.
+- Region compensation only handles large solid or semi-transparent surfaces in the viewport and compact brand areas anchored to the top-left corner. Background images retain their colors through media preservation instead.
 - Embedded iframes follow the page inversion; natively dark iframes may be lightened, and their internal media may not retain its original colors.
 - Site settings are stored by `origin`; all `file://` pages share one setting.
 

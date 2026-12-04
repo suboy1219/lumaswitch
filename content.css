@@ -45,3 +45,43 @@
 :root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-region="true"] svg image {
   filter: none !important;
 }
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-media-background="true"] {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-media-background="true"] img,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-media-background="true"] video,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-media-background="true"] canvas,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-media-background="true"] embed,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-media-background="true"] object,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-media-background="true"] svg image {
+  filter: none !important;
+}
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-pseudo-before="true"]::before,
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-pseudo-after="true"]::after {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-media-backdrop="true"] {
+  isolation: isolate !important;
+}
+
+:root[data-lumaswitch-active="true"][data-lumaswitch-inverted="true"][data-lumaswitch-preserve-media="true"] [data-lumaswitch-media-layer="true"] {
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  pointer-events: none !important;
+  z-index: -2147483647 !important;
+  filter: invert(1) hue-rotate(180deg) !important;
+}

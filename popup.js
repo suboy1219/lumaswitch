@@ -343,8 +343,8 @@
     els.preserveSwitch.disabled = !ui.settings || Boolean(ui.settingsError) || ui.busy;
     els.preserveSwitch.setAttribute('aria-checked', String(preserve));
     els.preserveNote.textContent = preserve
-      ? '图片、视频不随网页反转'
-      : '媒体元素也会跟随页面反转';
+      ? '图片、视频和背景图不随网页反转'
+      : '媒体元素和背景图也会跟随页面反转';
   }
 
   function renderSmartRegionsRow() {

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "LumaSwitch — 网页明暗切换",
   "short_name": "LumaSwitch",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "一键将网页切换为暗色或亮色外观，可跟随系统，并为每个网站保存独立设置。",
   "minimum_chrome_version": "111",
   "permissions": [
