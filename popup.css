@@ -672,3 +672,10 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+.update-help { margin: 16px 20px; font-size: 12px; line-height: 1.6; }
+.update-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.update-help a { color: inherit; text-underline-offset: 3px; }
+.update-help button { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.update-help button:disabled { opacity: .6; cursor: wait; }
+.update-help p { margin: 8px 0 0; opacity: .75; }
