@@ -78,7 +78,9 @@ LumaSwitch 是一个轻量的 Chrome Manifest V3 扩展，用来把普通网页�
 
 ### 隐私与权限
 
-LumaSwitch **不收集、不上传、不出售**任何个人数据，也没有分析、广告或遥测代码。
+LumaSwitch **不收集、不出售**个人数据，不上传网页内容或外观设置，也没有分析、广告或遥测代码。
+
+弹出面板和设置页提供“GitHub 项目主页”和“检查更新”。仅点击检查时连接 GitHub API，比对当前版本与最新正式版；有新版时提供发布页下载链接，安装仍由你手动完成。网络失败或请求受限会显示提示，不影响外观设置。
 
 | 权限 | 用途 | 数据处理 |
 | --- | --- | --- |
@@ -175,7 +177,9 @@ Click the toolbar icon and choose **Auto**, **Light**, **Dark**, or **Off**. Ena
 
 ### Privacy & permissions
 
-LumaSwitch **does not collect, upload, sell, or share personal data**. It contains no analytics, ads, or telemetry.
+LumaSwitch **does not collect or sell personal data**, or upload page content or appearance settings. It contains no analytics, ads, or telemetry.
+
+The popup and settings page include a GitHub project link and a Check for updates button. Only clicking the button contacts GitHub for the latest stable release; a newer version offers a release-page link for manual installation. Network errors do not affect appearance settings. GitHub receives normal connection information such as your IP address; see [PRIVACY.md](PRIVACY.md).
 
 | Permission | Purpose | Data handling |
 | --- | --- | --- |

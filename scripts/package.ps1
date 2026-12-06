@@ -13,6 +13,8 @@ $files = @(
   'manifest.json',
   'background.js',
   'shared.js',
+  'updates.js',
+  'update-ui.js',
   'content.js',
   'content.css',
   'popup.html',

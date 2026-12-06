@@ -146,6 +146,16 @@
       </div>
     </main>
 
+
+    <section class="update-help" aria-label="帮助与更新">
+      <div class="update-actions">
+        <a href="https://github.com/suboy1219/lumaswitch" target="_blank" rel="noopener noreferrer">GitHub 项目主页</a>
+        <button id="check-for-updates" type="button">检查更新</button>
+      </div>
+      <p id="update-status" role="status" aria-live="polite">点击检查后连接 GitHub 获取最新正式版。</p>
+      <a id="update-download" target="_blank" rel="noopener noreferrer" hidden>前往发布页下载</a>
+    </section>
+
     <footer class="footer">
       <div class="shortcut">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -163,5 +173,7 @@
 
   <script src="shared.js"></script>
   <script src="popup.js"></script>
+  <script src="updates.js"></script>
+  <script src="update-ui.js"></script>
 </body>
 </html>
