@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Manifest V3 · Chrome 111+ · No telemetry · Current version 1.0.6
+  Manifest V3 · Chrome 111+ · No telemetry · Current version 1.0.7
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@
 <p align="center">
   <img src="docs/images/options.png" alt="LumaSwitch settings page" width="680">
 </p>
-<p align="center"><sub>Settings / 设置页 · smart region compensation, media preservation, per-site overrides</sub></p>
+<p align="center"><sub>Settings / 设置页 · smart region compensation, media preservation, per-site overrides, GitHub link and manual update check</sub></p>
 
 > **Privacy note / 隐私说明**<br>
 > The dashboard screenshots use a fictional local demo page; the settings screenshot contains no account data. No real account, URL, payment, or browsing data is included.<br>
