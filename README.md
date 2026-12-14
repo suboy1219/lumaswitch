@@ -4,6 +4,8 @@
 
 <h1 align="center">LumaSwitch</h1>
 
+**LumaSwitch is a Chrome Manifest V3 extension for switching website light and dark modes while preserving media colors and existing dark areas.**
+
 <p align="center">
   <strong>Light and dark themes for the web, without the glare.</strong><br>
   一键切换网页明暗外观，并保留那些本来就该是深色的区域。
