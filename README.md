@@ -4,6 +4,8 @@
 
 <h1 align="center">LumaSwitch</h1>
 
+**项目介绍 / Project website:** [简体中文](https://suboy1219.github.io/suboy/tools/luma-switch/) · [English](https://suboy1219.github.io/suboy/en/tools/luma-switch/)
+
 **LumaSwitch is a Chrome Manifest V3 extension for switching website light and dark modes while preserving media colors and existing dark areas.**
 
 <p align="center">
